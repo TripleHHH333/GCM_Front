@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Coding By CodingNepal - www.codingnepalweb.com -->
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>로그인 페이지</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 메인(메뉴/배너/공통) -->
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- 아이콘 (옵션: eye 아이콘 등 사용 시) -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- 로그인 전용: 항상 main.css 뒤에 -->
+    <link rel="stylesheet" href="assets/css/login.css" />
+  </head>
+
+  <body class="is-preload page-login">
+    <!-- Wrapper -->
+    <div id="wrapper">
+      <!-- Header -->
+      <!-- Note: The "styleN" class below should match that of the banner element. -->
+      <header id="header" class="alt style2">
+        <a href="index.html" class="logo"><strong>기천문</strong> <span>성남 수련원</span></a>
+        <nav>
+          <a href="#menu">Menu</a>
+        </nav>
+      </header>
+
+      <!-- Menu -->
+      <nav id="menu">
+        <ul class="links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="landing.html">Landing</a></li>
+          <li><a href="generic.html">Generic</a></li>
+          <li><a href="elements.html">Elements</a></li>
+        </ul>
+        <ul class="actions stacked">
+          <li><a href="#" class="button primary fit">Get Started</a></li>
+          <li><a href="#" class="button fit">Log In</a></li>
+        </ul>
+      </nav>
+
+      <!-- Main -->
+      <div id="main">
+        <section class="container forms">
+          <div class="form login">
+            <div class="form-content">
+              <header>Login</header>
+              <form action="#">
+                <div class="field input-field">
+                  <input type="email" placeholder="Email" class="input" />
+                </div>
+
+                <div class="field input-field">
+                  <input type="password" placeholder="Password" class="password" />
+                  <i class="bx bx-hide eye-icon"></i>
+                </div>
+
+                <div class="form-link">
+                  <a href="#" class="forgot-pass">Forgot password?</a>
+                </div>
+
+                <div class="field button-field">
+                  <button>Login</button>
+                </div>
+              </form>
+
+              <div class="form-link">
+                <span>Don't have an account?
+                  <a href="#" class="link signup-link">Signup</a></span>
+              </div>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="media-options">
+              <a href="#" class="field facebook">
+                <i class="bx bxl-facebook facebook-icon"></i>
+                <span>Login with Facebook</span>
+              </a>
+            </div>
+
+            <div class="media-options">
+              <a href="#" class="field google">
+                <img src="images/google.png" alt="" class="google-img" />
+                <span>Login with Google</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Signup Form -->
+          <div class="form signup">
+            <div class="form-content">
+              <header>Signup</header>
+              <form action="#">
+                <div class="field input-field">
+                  <input type="email" placeholder="Email" class="input" />
+                </div>
+
+                <div class="field input-field">
+                  <input type="password" placeholder="Create password" class="password" />
+                </div>
+
+                <div class="field input-field">
+                  <input type="password" placeholder="Confirm password" class="password" />
+                  <i class="bx bx-hide eye-icon"></i>
+                </div>
+
+                <div class="field button-field">
+                  <button>Signup</button>
+                </div>
+              </form>
+
+              <div class="form-link">
+                <span>Already have an account?
+                  <a href="#" class="link login-link">Login</a></span>
+              </div>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="media-options">
+              <a href="#" class="field facebook">
+                <i class="bx bxl-facebook facebook-icon"></i>
+                <span>Login with Facebook</span>
+              </a>
+            </div>
+
+            <div class="media-options">
+              <a href="#" class="field google">
+                <img src="images/google.png" alt="" class="google-img" />
+                <span>Login with Google</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /#main -->
+    </div>
+    <!-- /#wrapper -->
+
+    <!-- JavaScript -->
+    <script src="assets/js/login.js"></script>
+  </body>
+</html>

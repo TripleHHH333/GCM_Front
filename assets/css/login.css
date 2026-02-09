@@ -1,0 +1,482 @@
+/* Google Fonts - Poppins (폰트만 전역 로드) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* =========================
+   로그인 모달 스타일
+   ========================= */
+
+/* 모달 배경 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+/* 모달 내용 */
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+/* 모달 애니메이션 */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 닫기 버튼 */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+}
+
+/* 모달 내부 폼 스타일 */
+.modal .forms {
+  min-height: auto;
+  background: none;
+  padding: 0;
+  column-gap: 0;
+}
+
+.modal .form {
+  max-width: none;
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #FFF;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.modal .form.signup {
+  display: none;
+}
+
+.modal .forms.show-signup .form.signup {
+  display: block;
+}
+
+.modal .forms.show-signup .form.login {
+  display: none;
+}
+
+/* 모달 내부 폼 요소들 */
+.modal .form header {
+  font-size: 28px;
+  font-weight: 600;
+  color: #232836;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal .form .field {
+  position: relative;
+  height: 50px;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+
+.modal .form .field input,
+.modal .form .field button {
+  height: 100%;
+  width: 100%;
+  border: none;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.modal .form .field input {
+  outline: none;
+  padding: 0 15px;
+  border: 1px solid #CACACA;
+  background: #fff;
+  color: #232836;
+  font-size: 16px;
+}
+
+.modal .form .field input::placeholder {
+  color: #8b8b8b;
+  opacity: 1;
+}
+
+.modal .form .field input:focus {
+  border-bottom-width: 2px;
+}
+
+.modal .form .field button {
+  color: #fff;
+  background-color: #0171d3;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.modal .form .field button:hover {
+  background-color: #016dcb;
+}
+
+.modal .form .form-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.modal .form .form-link span,
+.modal .form .form-link a {
+  font-size: 14px;
+  font-weight: 400;
+  color: #232836;
+}
+
+.modal .form .form-link a {
+  color: #0171d3;
+  text-decoration: none;
+}
+
+.modal .form .form-link a:hover {
+  text-decoration: underline;
+}
+
+.modal .form .line {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  margin: 36px 0;
+  background-color: #d4d4d4;
+}
+
+.modal .form .line::before {
+  content: 'Or';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFF;
+  color: #8b8b8b;
+  padding: 0 15px;
+}
+
+.modal .form .media-options a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.modal .form a.facebook {
+  color: #fff;
+  background-color: #4267b2;
+}
+
+.modal .form a.google {
+  border: 1px solid #CACACA;
+  background: #fff;
+  color: #232836;
+  position: relative;
+  padding-left: 50px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal .form a.google span {
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.modal .form img.google-img {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  object-fit: contain;
+  display: block !important;
+  z-index: 1;
+}
+
+/* =========================
+   로그인 페이지 범위 한정 스타일
+   (body에 page-login 클래스가 있을 때만 적용)
+   ========================= */
+
+/* 헤더는 항상 위에 보이도록(안전장치) */
+.page-login #header{
+  position: relative;
+  z-index: 10;
+}
+
+/* 로그인 영역 기본 폰트/박스 모델 */
+.page-login .forms,
+.page-login .forms *{
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 배경/정렬: 로그인 섹션(container)에만 적용 */
+.page-login .container{
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background-color: #4070f4; */
+  background-image: url("../../images/banner1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  column-gap: 30px;
+  padding: 40px 16px; /* 작은 화면 여백 확보 */
+}
+
+/* 폼 카드 */
+.page-login .form{
+  /* position: absolute;  ← 제거하여 중앙정렬 유지 */
+  max-width: 430px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 6px;
+  background: #FFF;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* 회원가입 폼 숨김/보임 전환 */
+.page-login .form.signup{
+  opacity: 0;
+  pointer-events: none;
+}
+.page-login .forms.show-signup .form.signup{
+  opacity: 1;
+  pointer-events: auto;
+}
+.page-login .forms.show-signup .form.login{
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 타이틀 */
+.page-login header{
+  font-size: 28px;
+  font-weight: 600;
+  color: #232836;
+  text-align: center;
+}
+
+/* 폼 내부 */
+.page-login form{
+  margin-top: 30px;
+}
+.page-login .form .field{
+  position: relative;
+  height: 50px;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+.page-login .field input,
+.page-login .field button{
+  height: 100%;
+  width: 100%;
+  border: none;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 6px;
+}
+.page-login .field input{
+  outline: none;
+  padding: 0 15px;
+  border: 1px solid #CACACA; /* ← 공백 수정 */
+  background: #fff;
+}
+.page-login .field input:focus{
+  border-bottom-width: 2px;
+}
+
+/* 비밀번호 보기 아이콘 */
+.page-login .eye-icon{
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #8b8b8b;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* 버튼 */
+.page-login .field button{
+  color: #fff;
+  background-color: #0171d3;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.page-login .field button:hover{
+  background-color: #016dcb;
+}
+
+/* 링크 */
+.page-login .form-link{
+  text-align: center;
+  margin-top: 10px;
+}
+.page-login .form-link span,
+.page-login .form-link a{
+  font-size: 14px;
+  font-weight: 400;
+  color: #232836;
+}
+.page-login .form a{
+  color: #0171d3;
+  text-decoration: none;
+}
+.page-login .form-content a:hover{
+  text-decoration: underline;
+}
+
+/* 구분선 */
+.page-login .line{
+  position: relative;
+  height: 1px;
+  width: 100%;
+  margin: 36px 0;
+  background-color: #d4d4d4;
+}
+.page-login .line::before{
+  content: 'Or';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFF;
+  color: #8b8b8b;
+  padding: 0 15px;
+}
+
+/* 소셜 버튼 */
+.page-login .media-options a{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-login a.facebook{
+  color: #fff;
+  background-color: #4267b2;
+}
+.page-login a.facebook .facebook-icon{
+  height: 28px;
+  width: 28px;
+  color: #0171d3;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+}
+.page-login .facebook-icon,
+.page-login img.google-img{
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+}
+.page-login img.google-img{
+  height: 20px;
+  width: 20px;
+  object-fit: cover;
+}
+.page-login a.google{
+  border: 1px solid #CACACA;
+  background: #fff;
+}
+.page-login a.google span{
+  font-weight: 500;
+  opacity: 0.6;
+  color: #232836;
+}
+
+/* 반응형(로그인 폼에만 적용) */
+@media screen and (max-width: 400px) {
+  .page-login .form{
+    padding: 20px 10px;
+  }
+}
+
+/* ====== 헤더 로고/메뉴를 로그인 페이지에서 항상 보이게 강제 ====== */
+.page-login #header{
+  position: relative;
+  z-index: 10;               /* 폼/배경보다 위로 */
+}
+
+/* 로고 링크 전체 색상 */
+.page-login #header .logo{
+  color: #fff !important;
+}
+
+/* [기천문] 뱃지 스타일(흰색 배경 살짝) */
+.page-login #header .logo strong{
+  display: inline-block;
+  padding: 0.25em 0.5em;
+  margin-right: .5em;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+/* [성남수련원] 텍스트 색 */
+.page-login #header .logo span{
+  color: #fff;
+  opacity: .95;
+}
+
+/* 메뉴 링크도 흰색으로 고정 */
+.page-login #header nav a{
+  color: #fff !important;
+  letter-spacing: .15em;      /* 테마 느낌 살짝 유지(선택) */
+}
+
+/* 햄버거(메뉴) 아이콘 라인 색 보정 필요 시 */
+.page-login #header nav a:before,
+.page-login #header nav a:after{
+  background-color: #fff !important;
+}
